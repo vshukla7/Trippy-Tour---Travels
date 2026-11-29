@@ -1218,6 +1218,16 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  min-width: 0;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group .custom-select,
+.form-group .custom-date-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .form-group.full-width {
@@ -1618,7 +1628,26 @@ textarea {
   }
 
   .booking-form-card {
-    padding: 1.35rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .modal {
+    padding: 0.75rem;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .modal-dialog {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    margin-block: auto;
+    padding: 1.35rem 1rem;
+    overflow-x: hidden;
+  }
+
+  .modal-dialog h3 {
+    padding-right: 2rem;
   }
 
   .custom-calendar-popover {

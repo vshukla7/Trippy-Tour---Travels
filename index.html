@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trippy Tour &amp; Travels | Apka Apna Local Traveller — Haridwar, Uttarakhand</title>
+  <meta name="description" content="Trippy Tour &amp; Travels — Apka Apna Local Traveller in Jwalapur, Haridwar. Local taxi service, Outstation trips (One Way, Round Trip, Local Rental), Char Dham Yatra, and Uttarakhand tour packages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpeg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Trippy Tour & Travels Home">
+        <span class="brand-mark">
+          <img src="assets/images/logo.jpeg" alt="Trippy Tour &amp; Travels Logo" class="brand-logo-img" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Trippy Tour &amp; Travels</span>
+          <span class="brand-tagline">Apka Apna Local Traveller</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#packages" class="nav-link">Packages</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#fleet" class="nav-link">Fleet</a>
+        <a href="#booking" class="nav-link">Book Ride</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary nav-cta" id="openBookingModalBtn">Book Online</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider + Integrated Search / Quick Booking Bar -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-image: url('assets/images/hero-rishikesh.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/hero-chardham.jpg');"></div>
+      <div class="hero-slide" style="background-image: url('assets/images/pkg-haridwar.jpg');"></div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <button type="button" class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous Slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button type="button" class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next Slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="container hero-content">
+      <p class="hero-eyebrow">Apka Apna Local Traveller</p>
+      <h1 class="hero-title">EXPLORE MORE. TRAVEL BETTER.</h1>
+      <p class="hero-subtitle">
+        Your journey, our responsibility — Trusted local taxis in Haridwar &amp; Rishikesh, Outstation cabs, and sacred Char Dham Yatra tours.
+      </p>
+      <div class="hero-dots" id="heroDots" aria-label="Slide pagination">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </div>
+
+    <!-- Bottom Glass Tabbed Quick Booking Bar -->
+    <div class="hero-search-dock">
+      <div class="container">
+        <div class="search-tabs" role="tablist" aria-label="Booking Categories">
+          <button type="button" class="search-tab active" role="tab" aria-selected="true" data-tab="packages">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </span>
+            <span class="tab-label">Tour Packages</span>
+          </button>
+          <button type="button" class="search-tab" role="tab" aria-selected="false" data-tab="local">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M9 7l1-2h4l1 2"/></svg>
+            </span>
+            <span class="tab-label">Local Taxi</span>
+          </button>
+          <button type="button" class="search-tab" role="tab" aria-selected="false" data-tab="outstation">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span class="tab-label">Outstation</span>
+          </button>
+          <button type="button" class="search-tab" role="tab" aria-selected="false" data-tab="fleet">
+            <span class="tab-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="15" height="10" rx="2"/><path d="M17 10h3l2 3v4h-5"/><circle cx="6.5" cy="17.5" r="1.5"/><circle cx="18.5" cy="17.5" r="1.5"/></svg>
+            </span>
+            <span class="tab-label">Vehicles</span>
+          </button>
+        </div>
+
+        <form class="hero-search-form" id="heroQuickForm">
+          <div class="search-field-group">
+            <label for="quickServiceSelect">Trip / Package</label>
+            <select id="quickServiceSelect" name="quickService" data-custom-select>
+              <option value="Char Dham Yatra">Char Dham Yatra</option>
+              <option value="Mussoorie & Dhanaulti">Mussoorie &amp; Dhanaulti</option>
+              <option value="Rishikesh & Nainital">Rishikesh &amp; Nainital</option>
+              <option value="Haridwar Local Darshan">Haridwar Local Darshan</option>
+            </select>
+          </div>
+
+          <div class="search-field-group">
+            <label for="quickPickupInput">Pickup Location</label>
+            <input type="text" id="quickPickupInput" name="quickPickup" placeholder="e.g. Haridwar / Jwalapur" value="Haridwar" />
+          </div>
+
+          <div class="search-field-group">
+            <label for="quickDateInput">Travel Date</label>
+            <input type="text" id="quickDateInput" name="quickDate" data-custom-date readonly placeholder="Select Date" />
+          </div>
+
+          <div class="search-field-group">
+            <label for="quickGuestsSelect">Passengers</label>
+            <select id="quickGuestsSelect" name="quickGuests" data-custom-select>
+              <option value="1–4">1–4 Passengers</option>
+              <option value="5–6">5–6 Passengers</option>
+              <option value="7–12">7–12 Passengers</option>
+              <option value="13–17">13–17 Passengers</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary hero-search-btn">Book Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Packages Section (3x2 Grid) -->
+  <section class="section packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">OUR MOST POPULAR PACKAGES</h2>
+        <p class="section-subtitle">
+          Curated sacred yatras, hill station escapes, and local Uttarakhand sightseeing — book directly via WhatsApp.
+        </p>
+      </div>
+
+      <div class="packages-grid">
+        <article class="package-card" data-package="Char Dham Yatra" data-category="Char Dham Yatra">
+          <img src="assets/images/hero-chardham.jpg" alt="Char Dham Yatra Kedarnath" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Kedarnath · Badrinath · Gangotri · Yamunotri</span>
+            <h3 class="package-title">Char Dham Yatra</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+
+        <article class="package-card" data-package="Mussoorie & Dhanaulti" data-category="Tour Package">
+          <img src="assets/images/pkg-mussoorie.jpg" alt="Mussoorie and Dhanaulti Hills" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Queen of Hills · Pine Valleys · Custom Days</span>
+            <h3 class="package-title">Mussoorie &amp; Dhanaulti</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+
+        <article class="package-card" data-package="Rishikesh & Nainital" data-category="Tour Package">
+          <img src="assets/images/pkg-nainital.jpg" alt="Rishikesh and Nainital Lake Tour" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Adventure Capital &amp; Lake District Tour</span>
+            <h3 class="package-title">Rishikesh &amp; Nainital</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+
+        <article class="package-card" data-package="Haridwar Local Darshan" data-category="Local Taxi">
+          <img src="assets/images/pkg-haridwar.jpg" alt="Har Ki Pauri Haridwar Ganga Aarti" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Har Ki Pauri · Mansa Devi · Chandi Devi</span>
+            <h3 class="package-title">Haridwar Local Darshan</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+
+        <article class="package-card" data-package="Badrinath & Kedarnath Do Dham" data-category="Char Dham Yatra">
+          <img src="assets/images/pkg-badrinath.jpg" alt="Badrinath Temple Himalayas" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Do Dham Sacred Himalayan Circuit</span>
+            <h3 class="package-title">Do Dham Special</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+
+        <article class="package-card" data-package="Rishikesh Ganga & Rafting Day Trip" data-category="Local Taxi">
+          <img src="assets/images/hero-rishikesh.jpg" alt="Rishikesh Ganga River" loading="lazy" />
+          <div class="package-overlay">
+            <span class="package-meta">Laxman Jhula · Triveni Ghat · Shivpuri</span>
+            <h3 class="package-title">Rishikesh Day Excursion</h3>
+            <span class="package-action">Book on WhatsApp &rarr;</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">OUR TRAVEL SERVICES</h2>
+        <p class="section-subtitle">
+          Reliable, punctual, and comfortable rides tailored for families, solo pilgrims, and group travellers.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M9 7l1-2h4l1 2"/></svg>
+          </div>
+          <h3>Local Taxi Service</h3>
+          <p>
+            Quick pickup and drop across Haridwar, Jwalapur, Rishikesh, Railway Station, and nearby temples or ghats.
+          </p>
+          <ul class="service-points">
+            <li>Haridwar &amp; Rishikesh Local Sightseeing</li>
+            <li>Jolly Grant Airport &amp; Station Transfers</li>
+            <li>Hourly &amp; Full-Day Local Rentals</li>
+          </ul>
+          <button type="button" class="btn btn-outline select-service-btn" data-category="Local Taxi" data-package="Haridwar & Rishikesh Local Taxi">Book Local Taxi</button>
+        </div>
+
+        <div class="service-card featured">
+          <div class="service-badge">Most Popular</div>
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M16 5l5 7-5 7"/><circle cx="6" cy="12" r="2.5"/></svg>
+          </div>
+          <h3>Outstation Trips</h3>
+          <p>
+            Flexible highway &amp; hill-station cabs from Haridwar to Delhi, Dehradun, Mussoorie, Nainital, and across North India.
+          </p>
+          <div class="trip-type-pills">
+            <button type="button" class="pill-btn select-service-btn" data-category="Outstation - One Way" data-package="Outstation One Way Trip">One Way</button>
+            <button type="button" class="pill-btn select-service-btn" data-category="Outstation - Round Trip" data-package="Outstation Round Trip">Round Trip</button>
+            <button type="button" class="pill-btn select-service-btn" data-category="Outstation - Local Rental" data-package="Local Rental Package">Local Rental</button>
+          </div>
+          <button type="button" class="btn btn-primary select-service-btn" data-category="Outstation - Round Trip" data-package="Outstation Trip">Book Outstation</button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20l6-10 4 6 3-4 5 8H3z"/><circle cx="17" cy="6" r="2"/></svg>
+          </div>
+          <h3>Char Dham Yatra</h3>
+          <p>
+            Experienced mountain drivers and hill-ready vehicles for Kedarnath, Badrinath, Gangotri, and Yamunotri yatras.
+          </p>
+          <ul class="service-points">
+            <li>Ek Dham, Do Dham &amp; Complete Char Dham</li>
+            <li>Custom Pickup from Haridwar / Rishikesh / Delhi</li>
+            <li>24/7 Local Support Throughout Yatra</li>
+          </ul>
+          <button type="button" class="btn btn-outline select-service-btn" data-category="Char Dham Yatra" data-package="Char Dham Yatra">Book Char Dham</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet / Vehicles Section -->
+  <section class="section fleet-section" id="fleet">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">OUR WELL-MAINTAINED FLEET</h2>
+        <p class="section-subtitle">
+          Clean, air-conditioned vehicles driven by courteous local experts familiar with Uttarakhand terrain.
+        </p>
+      </div>
+
+      <div class="fleet-grid">
+        <article class="fleet-card">
+          <div class="fleet-visual">
+            <span class="fleet-tag">1–4 Pax</span>
+            <svg viewBox="0 0 200 90" class="car-svg" aria-hidden="true">
+              <ellipse cx="100" cy="76" rx="76" ry="7" fill="#dce6f2"/>
+              <path d="M30 58 L40 42 L68 30 L122 30 L152 44 L172 48 L174 62 L28 62 Z" fill="#ffffff" stroke="#0f294a" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M72 33 L118 33 L140 44 L60 44 Z" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.6"/>
+              <circle cx="56" cy="63" r="11" fill="#0f294a"/><circle cx="56" cy="63" r="5" fill="#cbd5e1"/>
+              <circle cx="148" cy="63" r="11" fill="#0f294a"/><circle cx="148" cy="63" r="5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <div class="fleet-body">
+            <span class="fleet-class">Comfort Sedan</span>
+            <h3>Maruti Suzuki Dzire</h3>
+            <p>Ideal for couples, small families, local Haridwar rides, and highway one-way drops.</p>
+            <div class="fleet-specs">
+              <span>AC · 4+1 Seats</span>
+              <span>Hill &amp; City Ready</span>
+            </div>
+            <button type="button" class="btn btn-primary select-fleet-btn" data-vehicle="Maruti Suzuki Dzire" data-passengers="1–4">Book This Vehicle</button>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-visual">
+            <span class="fleet-tag">5–6 Pax</span>
+            <svg viewBox="0 0 200 90" class="car-svg" aria-hidden="true">
+              <ellipse cx="100" cy="76" rx="78" ry="7" fill="#dce6f2"/>
+              <path d="M24 58 L32 38 L60 26 L136 26 L160 42 L176 47 L176 62 L24 62 Z" fill="#ffffff" stroke="#0f294a" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M64 30 L132 30 L150 42 L48 42 Z" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.6"/>
+              <circle cx="54" cy="63" r="11" fill="#0f294a"/><circle cx="54" cy="63" r="5" fill="#cbd5e1"/>
+              <circle cx="150" cy="63" r="11" fill="#0f294a"/><circle cx="150" cy="63" r="5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <div class="fleet-body">
+            <span class="fleet-class">Family MPV</span>
+            <h3>Maruti Suzuki Ertiga</h3>
+            <p>Spacious 7-seater comfort with ample luggage space for family trips and hill tours.</p>
+            <div class="fleet-specs">
+              <span>AC · 6+1 Seats</span>
+              <span>Family Choice</span>
+            </div>
+            <button type="button" class="btn btn-primary select-fleet-btn" data-vehicle="Maruti Suzuki Ertiga" data-passengers="5–6">Book This Vehicle</button>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-visual">
+            <span class="fleet-tag">5–6 Pax</span>
+            <svg viewBox="0 0 200 90" class="car-svg" aria-hidden="true">
+              <ellipse cx="100" cy="76" rx="80" ry="7" fill="#dce6f2"/>
+              <path d="M22 57 L30 35 L58 24 L140 24 L166 40 L180 46 L180 62 L22 62 Z" fill="#f8fafc" stroke="#0f294a" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M62 28 L135 28 L156 41 L46 41 Z" fill="#1ca0e3" opacity="0.28" stroke="#0f294a" stroke-width="1.6"/>
+              <circle cx="54" cy="63" r="12" fill="#0f294a"/><circle cx="54" cy="63" r="5.5" fill="#cbd5e1"/>
+              <circle cx="152" cy="63" r="12" fill="#0f294a"/><circle cx="152" cy="63" r="5.5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <div class="fleet-body">
+            <span class="fleet-class">Premium SUV</span>
+            <h3>Toyota Innova Crysta</h3>
+            <p>Top choice for Char Dham Yatra and long mountain journeys with superior suspension.</p>
+            <div class="fleet-specs">
+              <span>Dual AC · Captain Seats</span>
+              <span>Yatra Favorite</span>
+            </div>
+            <button type="button" class="btn btn-primary select-fleet-btn" data-vehicle="Toyota Innova Crysta" data-passengers="5–6">Book This Vehicle</button>
+          </div>
+        </article>
+
+        <article class="fleet-card">
+          <div class="fleet-visual">
+            <span class="fleet-tag">7–17 Pax</span>
+            <svg viewBox="0 0 200 90" class="car-svg" aria-hidden="true">
+              <ellipse cx="100" cy="76" rx="82" ry="7" fill="#dce6f2"/>
+              <path d="M20 62 L20 28 C20 23 24 21 30 21 L148 21 L170 40 L180 47 L180 62 Z" fill="#ffffff" stroke="#0f294a" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="30" y="27" width="28" height="15" rx="2" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.4"/>
+              <rect x="64" y="27" width="28" height="15" rx="2" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.4"/>
+              <rect x="98" y="27" width="28" height="15" rx="2" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.4"/>
+              <path d="M132 27 L146 27 L162 42 L132 42 Z" fill="#1ca0e3" opacity="0.22" stroke="#0f294a" stroke-width="1.4"/>
+              <circle cx="52" cy="63" r="11" fill="#0f294a"/><circle cx="52" cy="63" r="5" fill="#cbd5e1"/>
+              <circle cx="152" cy="63" r="11" fill="#0f294a"/><circle cx="152" cy="63" r="5" fill="#cbd5e1"/>
+            </svg>
+          </div>
+          <div class="fleet-body">
+            <span class="fleet-class">On Request · Group Travel</span>
+            <h3>Tempo Traveller</h3>
+            <p>Available on request for 7–12 and 13–17 passenger pilgrimage groups and family tours.</p>
+            <div class="fleet-specs">
+              <span>12 / 17 Seater</span>
+              <span>On Request</span>
+            </div>
+            <button type="button" class="btn btn-primary select-fleet-btn" data-vehicle="Tempo Traveller (On Request)" data-passengers="13–17">Book This Vehicle</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive WhatsApp Booking Form Section -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="booking-form-card">
+          <div class="booking-card-header">
+            <span class="badge-wa-pill">Instant WhatsApp Booking</span>
+            <h2>Book Your Journey on WhatsApp</h2>
+            <p>
+              Fill in your trip details below. On submit, your complete itinerary opens directly in our WhatsApp message box (+91 7351281925).
+            </p>
+          </div>
+
+          <form id="mainBookingForm" class="booking-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" name="custName" required placeholder="e.g. Rahul Sharma" />
+              </div>
+
+              <div class="form-group">
+                <label for="custPhone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="custPhone" name="custPhone" required placeholder="e.g. 9876543210" />
+              </div>
+
+              <div class="form-group">
+                <label for="serviceType">Service Type *</label>
+                <select id="serviceType" name="serviceType" data-custom-select required>
+                  <option value="Local Taxi">Local Taxi (Haridwar / Rishikesh)</option>
+                  <option value="Outstation - One Way">Outstation — One Way</option>
+                  <option value="Outstation - Round Trip">Outstation — Round Trip</option>
+                  <option value="Outstation - Local Rental">Outstation — Local Rental</option>
+                  <option value="Char Dham Yatra">Char Dham Yatra (Kedarnath / Badrinath / Gangotri / Yamunotri)</option>
+                  <option value="Tour Package">Tour Package</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="packageChoice">Tour Package / Route</label>
+                <select id="packageChoice" name="packageChoice" data-custom-select>
+                  <option value="Custom Trip">Custom Route / Point-to-Point</option>
+                  <option value="Char Dham Yatra">Char Dham Yatra</option>
+                  <option value="Mussoorie & Dhanaulti">Mussoorie &amp; Dhanaulti</option>
+                  <option value="Rishikesh & Nainital">Rishikesh &amp; Nainital</option>
+                  <option value="Haridwar Local Darshan">Haridwar Local Darshan</option>
+                  <option value="Badrinath & Kedarnath Do Dham">Do Dham Special (Kedarnath &amp; Badrinath)</option>
+                  <option value="Rishikesh Ganga & Rafting Day Trip">Rishikesh Day Excursion</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="pickupLocation">Pickup Location *</label>
+                <input type="text" id="pickupLocation" name="pickupLocation" required placeholder="e.g. Haridwar Railway Station / Jwalapur" />
+              </div>
+
+              <div class="form-group">
+                <label for="dropLocation">Drop / Destination *</label>
+                <input type="text" id="dropLocation" name="dropLocation" required placeholder="e.g. Kedarnath / Mussoorie / Rishikesh" />
+              </div>
+
+              <div class="form-group">
+                <label for="travelDate">Travel Date *</label>
+                <input type="text" id="travelDate" name="travelDate" data-custom-date readonly required placeholder="Select Travel Date" />
+              </div>
+
+              <div class="form-group">
+                <label for="returnDate">Return Date (Optional)</label>
+                <input type="text" id="returnDate" name="returnDate" data-custom-date data-allow-empty="true" readonly placeholder="Select Return Date" />
+              </div>
+
+              <div class="form-group">
+                <label for="passengerGroup">Passengers *</label>
+                <select id="passengerGroup" name="passengerGroup" data-custom-select required>
+                  <option value="1–4">1–4 Passengers</option>
+                  <option value="5–6">5–6 Passengers</option>
+                  <option value="7–12">7–12 Passengers</option>
+                  <option value="13–17">13–17 Passengers</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="vehicleChoice">Preferred Vehicle *</label>
+                <select id="vehicleChoice" name="vehicleChoice" data-custom-select required>
+                  <option value="Maruti Suzuki Dzire">Maruti Suzuki Dzire (1–4 Pax)</option>
+                  <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga (5–6 Pax)</option>
+                  <option value="Toyota Innova Crysta">Toyota Innova Crysta (5–6 Pax)</option>
+                  <option value="Tempo Traveller (On Request)">Tempo Traveller (On Request · 7–17 Pax)</option>
+                </select>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="tripNotes">Additional Notes / Pickup Time</label>
+                <textarea id="tripNotes" name="tripNotes" rows="3" placeholder="Mention pickup time, train/flight number, luggage details, or custom stops..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-error" id="formError" role="alert" hidden></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-whatsapp btn-lg" id="submitBookingBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.96-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.29.15.46.12.64-.07.18-.2.74-.86.94-1.16.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+                <span>Submit &amp; Redirect to WhatsApp</span>
+              </button>
+            </div>
+          </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">CONTACT &amp; OFFICE LOCATION</h2>
+        <p class="section-subtitle">
+          Visit our Jwalapur office in Haridwar or call / WhatsApp us anytime for instant cab availability.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <h3>Office Address</h3>
+          <p>Ganesh Vihar Colony, Jwalapur,<br />Haridwar, Uttarakhand – 249407</p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <h3>Phone &amp; WhatsApp</h3>
+          <p class="phone-links">
+            <a href="tel:+917351281925">+91 7351281925 (WhatsApp)</a>
+            <a href="tel:+917037511925">+91 7037511925</a>
+            <a href="tel:+918755169987">+91 8755169987</a>
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+          </span>
+          <h3>Email &amp; Direct Chat</h3>
+          <p>
+            <a href="mailto:trippytourtravels@gmail.com">trippytourtravels@gmail.com</a>
+          </p>
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/917351281925?text=Hello%20Trippy%20Tour%20%26%20Travels%2C%20I%20would%20like%20to%20enquire%20about%20a%20booking." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/images/logo.jpeg" alt="Trippy Tour &amp; Travels Logo" class="footer-logo-img" />
+        <h3>Trippy Tour &amp; Travels</h3>
+        <p class="footer-tagline">Apka Apna Local Traveller — Your journey, our responsibility.</p>
+        <p class="footer-address">Ganesh Vihar Colony, Jwalapur, Haridwar, Uttarakhand – 249407</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#fleet">Fleet</a></li>
+          <li><a href="#booking">Book Ride</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Popular Routes</h4>
+        <ul>
+          <li><a href="#packages">Char Dham Yatra</a></li>
+          <li><a href="#packages">Mussoorie &amp; Dhanaulti</a></li>
+          <li><a href="#packages">Rishikesh &amp; Nainital</a></li>
+          <li><a href="#services">Haridwar Local Taxi</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>24/7 Helpline</h4>
+        <ul>
+          <li><a href="tel:+917351281925">7351281925</a></li>
+          <li><a href="tel:+917037511925">7037511925</a></li>
+          <li><a href="tel:+918755169987">8755169987</a></li>
+          <li><a href="mailto:trippytourtravels@gmail.com">trippytourtravels@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Trippy Tour &amp; Travels. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Confirmation & Redirect Modal -->
+  <div class="modal" id="bookingSuccessModal" aria-hidden="true" role="dialog" aria-labelledby="successModalTitle">
+    <div class="modal-backdrop" data-close-modal="bookingSuccessModal"></div>
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" data-close-modal="bookingSuccessModal" aria-label="Close">&times;</button>
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+      <h3 id="successModalTitle">Redirecting to WhatsApp...</h3>
+      <p class="modal-note">
+        Your complete booking details have been placed in the WhatsApp message box for <strong>+91 7351281925</strong>. If WhatsApp didn't open automatically, click below:
+      </p>
+      <div class="modal-actions">
+        <a id="manualWhatsappLink" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg">Open WhatsApp Now</a>
+        <button type="button" class="btn btn-outline" id="copyWhatsappMsgBtn">Copy Message</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Booking Popup Modal (Triggered by Book Online / Cards / Quick Bar) -->
+  <div class="modal" id="quickBookingModal" aria-hidden="true" role="dialog" aria-labelledby="quickModalTitle">
+    <div class="modal-backdrop" data-close-modal="quickBookingModal"></div>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" data-close-modal="quickBookingModal" aria-label="Close">&times;</button>
+      <h3 id="quickModalTitle">Quick WhatsApp Booking</h3>
+      <p class="modal-subtitle">Fill in your details and we will redirect you to WhatsApp with everything pre-filled.</p>
+      <form id="modalBookingForm" class="booking-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mCustName">Full Name *</label>
+            <input type="text" id="mCustName" required placeholder="e.g. Rahul Sharma" />
+          </div>
+          <div class="form-group">
+            <label for="mCustPhone">Mobile Number *</label>
+            <input type="tel" id="mCustPhone" required placeholder="e.g. 9876543210" />
+          </div>
+          <div class="form-group">
+            <label for="mServiceType">Service Type *</label>
+            <select id="mServiceType" data-custom-select required>
+              <option value="Local Taxi">Local Taxi (Haridwar / Rishikesh)</option>
+              <option value="Outstation - One Way">Outstation — One Way</option>
+              <option value="Outstation - Round Trip">Outstation — Round Trip</option>
+              <option value="Outstation - Local Rental">Outstation — Local Rental</option>
+              <option value="Char Dham Yatra">Char Dham Yatra</option>
+              <option value="Tour Package">Tour Package</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mPackageChoice">Package / Route</label>
+            <select id="mPackageChoice" data-custom-select>
+              <option value="Custom Trip">Custom Route</option>
+              <option value="Char Dham Yatra">Char Dham Yatra</option>
+              <option value="Mussoorie & Dhanaulti">Mussoorie &amp; Dhanaulti</option>
+              <option value="Rishikesh & Nainital">Rishikesh &amp; Nainital</option>
+              <option value="Haridwar Local Darshan">Haridwar Local Darshan</option>
+              <option value="Badrinath & Kedarnath Do Dham">Do Dham Special</option>
+              <option value="Rishikesh Ganga & Rafting Day Trip">Rishikesh Day Excursion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mPickup">Pickup Location *</label>
+            <input type="text" id="mPickup" required placeholder="e.g. Haridwar" />
+          </div>
+          <div class="form-group">
+            <label for="mDrop">Drop / Destination *</label>
+            <input type="text" id="mDrop" required placeholder="e.g. Rishikesh / Kedarnath" />
+          </div>
+          <div class="form-group">
+            <label for="mDate">Travel Date *</label>
+            <input type="text" id="mDate" data-custom-date readonly required placeholder="Select Date" />
+          </div>
+          <div class="form-group">
+            <label for="mPassengers">Passengers *</label>
+            <select id="mPassengers" data-custom-select required>
+              <option value="1–4">1–4 Passengers</option>
+              <option value="5–6">5–6 Passengers</option>
+              <option value="7–12">7–12 Passengers</option>
+              <option value="13–17">13–17 Passengers</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="mVehicle">Vehicle *</label>
+            <select id="mVehicle" data-custom-select required>
+              <option value="Maruti Suzuki Dzire">Maruti Suzuki Dzire</option>
+              <option value="Maruti Suzuki Ertiga">Maruti Suzuki Ertiga</option>
+              <option value="Toyota Innova Crysta">Toyota Innova Crysta</option>
+              <option value="Tempo Traveller (On Request)">Tempo Traveller (On Request)</option>
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label for="mNotes">Notes (Optional)</label>
+            <input type="text" id="mNotes" placeholder="Pickup time or special requirements" />
+          </div>
+        </div>
+        <div class="form-error" id="modalFormError" role="alert" hidden></div>
+        <button type="submit" class="btn btn-whatsapp btn-lg btn-block">Submit &amp; Redirect to WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a href="https://wa.me/917351281925?text=Hello%20Trippy%20Tour%20%26%20Travels%2C%20I%20want%20to%20book%20a%20ride." target="_blank" rel="noopener" class="floating-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.66-.61-2.92-1.26-4.82-4.21-4.96-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.59.82 2.02.89 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.29.15.46.12.64-.07.18-.2.74-.86.94-1.16.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.69-.17 1.37z"/></svg>
+  </a>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

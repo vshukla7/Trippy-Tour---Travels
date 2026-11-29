@@ -1528,6 +1528,169 @@ textarea {
   transform: scale(1.08);
 }
 
+/* ---------- Service Coverage Section ---------- */
+.coverage-section {
+  background: var(--bg-white);
+}
+
+.coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.coverage-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.coverage-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.coverage-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #e6f5fd;
+  color: var(--cyan);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.15rem;
+}
+
+.coverage-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.coverage-card h3 {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  color: var(--navy);
+}
+
+.coverage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.coverage-list li::before {
+  content: '✓ ';
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* ---------- Customer Reviews Section ---------- */
+.reviews-section {
+  background: var(--bg-light);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+.review-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.review-stars {
+  color: #f5b301;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.85rem;
+}
+
+.review-text {
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  color: var(--text-dark);
+  font-style: italic;
+  flex: 1;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cyan);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.review-meta h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.review-meta span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Vehicle Photo (with SVG fallback) ---------- */
+.car-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 1.5rem 1rem 1rem;
+}
+
+.fleet-visual .car-svg {
+  position: relative;
+  z-index: 0;
+}
+
+.fleet-tag {
+  z-index: 2;
+}
+
 /* ---------- Responsive Media Queries ---------- */
 @media (max-width: 1024px) {
   .fleet-grid {
@@ -1599,8 +1762,13 @@ textarea {
 
   .packages-grid,
   .services-grid,
-  .contact-grid {
+  .contact-grid,
+  .reviews-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coverage-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1622,6 +1790,8 @@ textarea {
   .services-grid,
   .fleet-grid,
   .contact-grid,
+  .reviews-grid,
+  .coverage-list,
   .form-grid,
   .footer-grid {
     grid-template-columns: 1fr;

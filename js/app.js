@@ -768,4 +768,17 @@
   /* ---------------- Init ---------------- */
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+
+  /* ---------------- Coverage Slider ---------------- */
+  const covSlides = Array.from(document.querySelectorAll(".coverage-slide"));
+  if (covSlides.length) {
+    let ci = 0;
+    setInterval(() => {
+      covSlides[ci].classList.remove("active");
+      ci = (ci + 1) % covSlides.length;
+      covSlides[ci].classList.add("active");
+    }, 3000);
+  }
+
 })();

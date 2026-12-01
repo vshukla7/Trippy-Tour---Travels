@@ -11,6 +11,7 @@
 
   const BUSINESS_NAME = "Trippy Tour & Travels";
   const WHATSAPP_NUMBER = "917351281925";
+  const TWELVE_HOUR_TIME_PATTERN = /^(0?[1-9]|1[0-2]):[0-5]\d$/;
   const MONTH_NAMES = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
@@ -61,6 +62,8 @@
     trigger.className = "custom-select-trigger";
     trigger.setAttribute("aria-haspopup", "listbox");
     trigger.setAttribute("aria-expanded", "false");
+    const accessibleLabel = selectEl.getAttribute("aria-label");
+    if (accessibleLabel) trigger.setAttribute("aria-label", accessibleLabel);
 
     const valueSpan = document.createElement("span");
     valueSpan.className = "custom-select-value";
@@ -359,8 +362,53 @@
     else inputEl.value = ymd;
   }
 
+  function initializeTimePicker(timeInput, periodSelect, pickerInput, pickerButton) {
+    function syncPickerValue() {
+      const match = TWELVE_HOUR_TIME_PATTERN.exec(timeInput.value);
+      if (!match) return;
+      let hour = Number(match[1]) % 12;
+      if (periodSelect.value === "PM") hour += 12;
+      pickerInput.value = `${String(hour).padStart(2, "0")}:${match[0].slice(-2)}`;
+    }
+
+    timeInput.addEventListener("input", syncPickerValue);
+    periodSelect.addEventListener("change", syncPickerValue);
+    pickerButton.addEventListener("click", () => {
+      syncPickerValue();
+      if (typeof pickerInput.showPicker === "function") pickerInput.showPicker();
+      else {
+        pickerInput.focus();
+        pickerInput.click();
+      }
+    });
+    pickerInput.addEventListener("change", () => {
+      if (!pickerInput.value) return;
+      const [hour24, minute] = pickerInput.value.split(":").map(Number);
+      setSelectValue(periodSelect, hour24 >= 12 ? "PM" : "AM");
+      timeInput.value = `${String(hour24 % 12 || 12).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+    });
+  }
+
   document.querySelectorAll("select[data-custom-select]").forEach(buildCustomSelect);
   document.querySelectorAll("input[data-custom-date]").forEach(buildCustomDatePicker);
+  initializeTimePicker(
+    document.getElementById("quickTimeInput"),
+    document.getElementById("quickTimePeriod"),
+    document.getElementById("quickTimePicker"),
+    document.querySelector('[data-time-picker-button="quick"]')
+  );
+  initializeTimePicker(
+    document.getElementById("travelTime"),
+    document.getElementById("travelPeriod"),
+    document.getElementById("travelTimePicker"),
+    document.querySelector('[data-time-picker-button="main"]')
+  );
+  initializeTimePicker(
+    document.getElementById("mTime"),
+    document.getElementById("mTimePeriod"),
+    document.getElementById("mTimePicker"),
+    document.querySelector('[data-time-picker-button="modal"]')
+  );
 
   document.addEventListener("click", () => closeAllPickers());
 
@@ -516,13 +564,15 @@
   });
 
   /* ---------------- Prefill Booking Form Helper ---------------- */
-  function prefillBooking({ serviceType, packageChoice, pickup, drop, date, passengers, vehicle, openPopup = false }) {
+  function prefillBooking({ serviceType, packageChoice, pickup, drop, date, time, period, passengers, vehicle, openPopup = false }) {
     const mainTargets = {
       serviceType: document.getElementById("serviceType"),
       packageChoice: document.getElementById("packageChoice"),
       pickupLocation: document.getElementById("pickupLocation"),
       dropLocation: document.getElementById("dropLocation"),
       travelDate: document.getElementById("travelDate"),
+      travelTime: document.getElementById("travelTime"),
+      travelPeriod: document.getElementById("travelPeriod"),
       passengerGroup: document.getElementById("passengerGroup"),
       vehicleChoice: document.getElementById("vehicleChoice")
     };
@@ -532,6 +582,8 @@
       pickupLocation: document.getElementById("mPickup"),
       dropLocation: document.getElementById("mDrop"),
       travelDate: document.getElementById("mDate"),
+      travelTime: document.getElementById("mTime"),
+      travelPeriod: document.getElementById("mTimePeriod"),
       passengerGroup: document.getElementById("mPassengers"),
       vehicleChoice: document.getElementById("mVehicle")
     };
@@ -545,6 +597,8 @@
       if (pickup !== undefined && target.pickupLocation) target.pickupLocation.value = pickup;
       if (drop !== undefined && target.dropLocation) target.dropLocation.value = drop;
       if (date && target.travelDate) setDateValue(target.travelDate, date);
+      if (time && target.travelTime) target.travelTime.value = time;
+      if (period && target.travelPeriod) setSelectValue(target.travelPeriod, period);
       if (passengers && target.passengerGroup) setSelectValue(target.passengerGroup, passengers);
       if (vehicle && target.vehicleChoice) setSelectValue(target.vehicleChoice, vehicle);
     });
@@ -563,24 +617,27 @@
     e.preventDefault();
     const selVal = quickServiceSelect?.value || "Char Dham Yatra";
     const pickup = document.getElementById("quickPickupInput")?.value.trim() || "Haridwar";
+    const requestedDrop = document.getElementById("quickDropInput")?.value.trim() || "";
     const date = document.getElementById("quickDateInput")?.value || todayStr;
+    const time = document.getElementById("quickTimeInput")?.value || "";
+    const period = document.getElementById("quickTimePeriod")?.value || "AM";
     const guests = document.getElementById("quickGuestsSelect")?.value || "1–4";
 
     let serviceType = tabOptions[activeHeroTab]?.serviceType || "Tour Package";
     let packageChoice = selVal;
     let vehicle = "";
-    let drop = selVal;
+    let drop = requestedDrop || selVal;
 
     if (activeHeroTab === "outstation") {
       if (selVal.includes("One Way")) serviceType = "Outstation - One Way";
       else if (selVal.includes("Local Rental")) serviceType = "Outstation - Local Rental";
       else serviceType = "Outstation - Round Trip";
       packageChoice = "Custom Trip";
-      drop = "";
+      drop = requestedDrop;
     } else if (activeHeroTab === "fleet") {
       vehicle = selVal;
       packageChoice = "Custom Trip";
-      drop = "";
+      drop = requestedDrop;
     } else if (selVal === "Char Dham Yatra") {
       serviceType = "Char Dham Yatra";
     }
@@ -591,6 +648,8 @@
       pickup,
       drop,
       date,
+      time,
+      period,
       passengers: guests,
       vehicle: vehicle || undefined,
       openPopup: true
@@ -658,6 +717,7 @@
       `*Pickup:* ${data.pickup}`,
       `*Drop / Destination:* ${data.drop}`,
       `*Travel Date:* ${data.travelDate}`,
+      `*Pickup Time:* ${data.travelTime} ${data.travelPeriod}`,
       data.returnDate ? `*Return Date:* ${data.returnDate}` : null,
       `*Passengers:* ${data.passengers}`,
       `*Preferred Vehicle:* ${data.vehicle}`,
@@ -686,8 +746,13 @@
       errorEl.hidden = false;
       return;
     }
-    if (!formData.pickup || !formData.drop || !formData.travelDate) {
-      errorEl.textContent = "Please fill in pickup location, drop destination, and travel date.";
+    if (!formData.pickup || !formData.drop || !formData.travelDate || !formData.travelTime) {
+      errorEl.textContent = "Please fill in pickup location, drop destination, travel date, and pickup time.";
+      errorEl.hidden = false;
+      return;
+    }
+    if (!TWELVE_HOUR_TIME_PATTERN.test(formData.travelTime) || !["AM", "PM"].includes(formData.travelPeriod)) {
+      errorEl.textContent = "Enter pickup time as HH:MM and choose AM or PM.";
       errorEl.hidden = false;
       return;
     }
@@ -719,6 +784,8 @@
         pickup: document.getElementById("pickupLocation").value.trim(),
         drop: document.getElementById("dropLocation").value.trim(),
         travelDate: document.getElementById("travelDate").value,
+        travelTime: document.getElementById("travelTime").value,
+        travelPeriod: document.getElementById("travelPeriod").value,
         returnDate: document.getElementById("returnDate").value,
         passengers: document.getElementById("passengerGroup").value,
         vehicle: document.getElementById("vehicleChoice").value,
@@ -740,6 +807,8 @@
         pickup: document.getElementById("mPickup").value.trim(),
         drop: document.getElementById("mDrop").value.trim(),
         travelDate: document.getElementById("mDate").value,
+        travelTime: document.getElementById("mTime").value,
+        travelPeriod: document.getElementById("mTimePeriod").value,
         returnDate: "",
         passengers: document.getElementById("mPassengers").value,
         vehicle: document.getElementById("mVehicle").value,
